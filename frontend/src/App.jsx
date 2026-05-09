@@ -2,10 +2,12 @@ import { useState } from "react";
 import "./App.css";
 import SkinCard from "./components/SkinCard";
 import { sampleItems } from "./data/sampleItems";
+import ItemModal from "./components/ItemModal";
 
 function App() {
   const [searchText, setSearchText] = useState("");
   const [sortOption, setSortOption] = useState("price-high");
+  const [selectedItem, setSelectedItem] = useState(null);
 
   const filteredItems = sampleItems.filter((item) => {
     const fullName = `${item.weapon} ${item.skin} ${item.exterior}`;
@@ -85,9 +87,10 @@ function App() {
 
       <section className="inventory-grid">
         {sortedItems.map((item) => (
-          <SkinCard item={item} key={item.id} />
+          <SkinCard item={item} key={item.id} onClick={setSelectedItem} />
         ))}
       </section>
+      <ItemModal item={selectedItem} onClose={() => setSelectedItem(null)} />
     </main>
   );
 }

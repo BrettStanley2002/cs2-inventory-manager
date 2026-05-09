@@ -1,6 +1,6 @@
-function SkinCard({ item }) {
+function SkinCard({ item, onClick }) {
   return (
-    <article className="skin-card">
+    <article className="skin-card" onClick={() => onClick(item)}>
       <div className={`rarity-pill ${item.rarity.toLowerCase()}`}>
         {item.rarity}
       </div>
