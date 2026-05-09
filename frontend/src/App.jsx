@@ -1,8 +1,16 @@
+import { useState } from "react";
 import "./App.css";
 import SkinCard from "./components/SkinCard";
 import { sampleItems } from "./data/sampleItems";
 
 function App() {
+  const [searchText, setSearchText] = useState("");
+
+  const filteredItems = sampleItems.filter((item) => {
+    const fullName = `${item.weapon} ${item.skin} ${item.exterior}`;
+    return fullName.toLowerCase().includes(searchText.toLowerCase());
+  });
+
   const totalValue = sampleItems.reduce((total, item) => total + item.price, 0);
 
   return (
@@ -25,12 +33,22 @@ function App() {
       </section>
 
       <section className="toolbar">
-        <input type="text" placeholder="Search skins..." />
+        <input
+          type="text"
+          placeholder="Search skins..."
+          value={searchText}
+          onChange={(event) => setSearchText(event.target.value)}
+        />
+
         <button>Refresh Inventory</button>
       </section>
 
+      <section className="inventory-summary">
+        Showing {filteredItems.length} of {sampleItems.length} skins
+      </section>
+
       <section className="inventory-grid">
-        {sampleItems.map((item) => (
+        {filteredItems.map((item) => (
           <SkinCard item={item} key={item.id} />
         ))}
       </section>
