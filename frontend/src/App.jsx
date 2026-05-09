@@ -1,15 +1,18 @@
 import { useState } from "react";
 import "./App.css";
 import SkinCard from "./components/SkinCard";
-import { sampleItems } from "./data/sampleItems";
 import ItemModal from "./components/ItemModal";
+import { sampleItems } from "./data/sampleItems";
+import { normalizeInventoryItem } from "./utils/normalizeInventoryItem";
 
 function App() {
   const [searchText, setSearchText] = useState("");
   const [sortOption, setSortOption] = useState("price-high");
   const [selectedItem, setSelectedItem] = useState(null);
 
-  const filteredItems = sampleItems.filter((item) => {
+  const inventoryItems = sampleItems.map(normalizeInventoryItem);
+
+  const filteredItems = inventoryItems.filter((item) => {
     const fullName = `${item.weapon} ${item.skin} ${item.exterior}`;
     return fullName.toLowerCase().includes(searchText.toLowerCase());
   });
@@ -38,7 +41,7 @@ function App() {
     return 0;
   });
 
-  const totalValue = sampleItems.reduce((total, item) => total + item.price, 0);
+  const totalValue = inventoryItems.reduce((total, item) => total + item.price, 0);
 
   return (
     <main className="app-shell">
@@ -55,7 +58,7 @@ function App() {
         <div className="net-worth-card">
           <span>Total Inventory Value</span>
           <strong>${totalValue.toFixed(2)}</strong>
-          <p>{sampleItems.length} skins tracked</p>
+          <p>{inventoryItems.length} skins tracked</p>
         </div>
       </section>
 
@@ -82,7 +85,7 @@ function App() {
       </section>
 
       <section className="inventory-summary">
-        Showing {sortedItems.length} of {sampleItems.length} skins
+        Showing {sortedItems.length} of {inventoryItems.length} skins
       </section>
 
       <section className="inventory-grid">
@@ -90,6 +93,7 @@ function App() {
           <SkinCard item={item} key={item.id} onClick={setSelectedItem} />
         ))}
       </section>
+
       <ItemModal item={selectedItem} onClose={() => setSelectedItem(null)} />
     </main>
   );
