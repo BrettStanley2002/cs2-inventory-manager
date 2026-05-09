@@ -9,6 +9,7 @@ function App() {
   const [searchText, setSearchText] = useState("");
   const [sortOption, setSortOption] = useState("price-high");
   const [selectedRarity, setSelectedRarity] = useState("All");
+  const [selectedExterior, setSelectedExterior] = useState("All");
   const [selectedItem, setSelectedItem] = useState(null);
 
   const inventoryItems = sampleItems.map(normalizeInventoryItem);
@@ -22,15 +23,30 @@ function App() {
     "Consumer Grade",
   ];
 
+  const exteriorOrder = [
+    "Factory New",
+    "Minimal Wear",
+    "Field-Tested",
+    "Well-Worn",
+    "Battle-Scarred",
+  ];
+
   const ownedRarities = new Set(inventoryItems.map((item) => item.rarity));
+  const ownedExteriors = new Set(inventoryItems.map((item) => item.exterior));
 
   const rarityOptions = [
     "All",
     ...rarityOrder.filter((rarity) => ownedRarities.has(rarity)),
   ];
 
+  const exteriorOptions = [
+    "All",
+    ...exteriorOrder.filter((exterior) => ownedExteriors.has(exterior)),
+  ];
+
   const filteredItems = inventoryItems.filter((item) => {
     const fullName = `${item.weapon} ${item.skin} ${item.exterior}`;
+
     const matchesSearch = fullName
       .toLowerCase()
       .includes(searchText.toLowerCase());
@@ -38,7 +54,10 @@ function App() {
     const matchesRarity =
       selectedRarity === "All" || item.rarity === selectedRarity;
 
-    return matchesSearch && matchesRarity;
+    const matchesExterior =
+      selectedExterior === "All" || item.exterior === selectedExterior;
+
+    return matchesSearch && matchesRarity && matchesExterior;
   });
 
   const sortedItems = [...filteredItems].sort((a, b) => {
@@ -108,16 +127,32 @@ function App() {
         <button>Refresh Inventory</button>
       </section>
 
-      <section className="rarity-filter-row">
-        {rarityOptions.map((rarity) => (
-          <button
-            key={rarity}
-            className={selectedRarity === rarity ? "active" : ""}
-            onClick={() => setSelectedRarity(rarity)}
-          >
-            {rarity}
-          </button>
-        ))}
+      <section className="combined-filter-panel">
+        <p>Rarity and Condition Filter</p>
+
+        <div className="filter-button-row">
+          {rarityOptions.map((rarity) => (
+            <button
+              key={rarity}
+              className={selectedRarity === rarity ? "active" : ""}
+              onClick={() => setSelectedRarity(rarity)}
+            >
+              {rarity}
+            </button>
+          ))}
+        </div>
+
+        <div className="filter-button-row condition-row">
+          {exteriorOptions.map((exterior) => (
+            <button
+              key={exterior}
+              className={selectedExterior === exterior ? "active" : ""}
+              onClick={() => setSelectedExterior(exterior)}
+            >
+              {exterior}
+            </button>
+          ))}
+        </div>
       </section>
 
       <section className="inventory-summary">

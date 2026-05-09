@@ -25,6 +25,10 @@ select {
   padding: 32px;
 }
 
+/* =========================
+   Header / Hero
+========================= */
+
 .hero {
   display: flex;
   justify-content: space-between;
@@ -80,11 +84,15 @@ h1 {
   color: #7dd3fc;
 }
 
+/* =========================
+   Toolbar
+========================= */
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .toolbar input,
@@ -105,7 +113,6 @@ h1 {
 .toolbar select {
   width: 210px;
   cursor: pointer;
-  color: white;
 }
 
 .toolbar select option {
@@ -131,14 +138,40 @@ h1 {
   filter: brightness(1.1);
 }
 
-.rarity-filter-row {
+/* =========================
+   Combined Filters
+========================= */
+
+.combined-filter-panel {
+  margin-bottom: 18px;
+  padding: 14px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.combined-filter-panel p {
+  margin: 0 0 10px;
+  color: #8e96b8;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.filter-button-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 18px;
 }
 
-.rarity-filter-row button {
+.condition-row {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.filter-button-row button {
   padding: 7px 11px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
@@ -153,12 +186,12 @@ h1 {
     border-color 180ms ease;
 }
 
-.rarity-filter-row button:hover {
+.filter-button-row button:hover {
   transform: translateY(-1px);
   background: rgba(255, 255, 255, 0.12);
 }
 
-.rarity-filter-row button.active {
+.filter-button-row button.active {
   color: white;
   border-color: rgba(236, 72, 153, 0.55);
   background: linear-gradient(
@@ -167,6 +200,10 @@ h1 {
     rgba(236, 72, 153, 0.7)
   );
 }
+
+/* =========================
+   Inventory Grid
+========================= */
 
 .inventory-summary {
   margin-bottom: 18px;
@@ -179,6 +216,10 @@ h1 {
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 22px;
 }
+
+/* =========================
+   Skin Cards
+========================= */
 
 .skin-card {
   position: relative;
@@ -257,6 +298,33 @@ h1 {
   border: 1px solid rgba(236, 72, 153, 0.35);
 }
 
+.rarity-pill.restricted {
+  background: rgba(168, 85, 247, 0.18);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+.rarity-pill.mil-spec,
+.rarity-pill.mil-spec-grade {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.rarity-pill.industrial,
+.rarity-pill.industrial-grade {
+  background: rgba(125, 211, 252, 0.18);
+  color: #bae6fd;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+}
+
+.rarity-pill.consumer,
+.rarity-pill.consumer-grade {
+  background: rgba(156, 163, 175, 0.18);
+  color: #d1d5db;
+  border: 1px solid rgba(156, 163, 175, 0.35);
+}
+
 .skin-info {
   position: relative;
   z-index: 1;
@@ -317,6 +385,10 @@ h1 {
 .negative {
   color: #fca5a5;
 }
+
+/* =========================
+   Item Modal
+========================= */
 
 .modal-backdrop {
   position: fixed;
@@ -400,15 +472,29 @@ h1 {
   background: radial-gradient(circle, rgba(236, 72, 153, 0.34), transparent 58%);
 }
 
+.modal-rarity-glow.restricted {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.32), transparent 58%);
+}
+
+.modal-rarity-glow.mil-spec,
+.modal-rarity-glow.mil-spec-grade {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.32), transparent 58%);
+}
+
+.modal-rarity-glow.industrial,
+.modal-rarity-glow.industrial-grade {
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.28), transparent 58%);
+}
+
+.modal-rarity-glow.consumer,
+.modal-rarity-glow.consumer-grade {
+  background: radial-gradient(circle, rgba(156, 163, 175, 0.26), transparent 58%);
+}
+
 .modal-content h2 {
   margin: 0;
   font-size: clamp(32px, 5vw, 54px);
   line-height: 1;
-}
-
-.modal-subtitle {
-  color: #aab3d5;
-  font-size: 18px;
 }
 
 .modal-meta {
@@ -500,6 +586,10 @@ h1 {
 .inspect-button:hover {
   filter: brightness(1.1);
 }
+
+/* =========================
+   Responsive
+========================= */
 
 @media (max-width: 860px) {
   .item-modal {
