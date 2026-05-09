@@ -8,13 +8,37 @@ import { normalizeInventoryItem } from "./utils/normalizeInventoryItem";
 function App() {
   const [searchText, setSearchText] = useState("");
   const [sortOption, setSortOption] = useState("price-high");
+  const [selectedRarity, setSelectedRarity] = useState("All");
   const [selectedItem, setSelectedItem] = useState(null);
 
   const inventoryItems = sampleItems.map(normalizeInventoryItem);
 
+  const rarityOrder = [
+    "Covert",
+    "Classified",
+    "Restricted",
+    "Mil-Spec Grade",
+    "Industrial Grade",
+    "Consumer Grade",
+  ];
+
+  const ownedRarities = new Set(inventoryItems.map((item) => item.rarity));
+
+  const rarityOptions = [
+    "All",
+    ...rarityOrder.filter((rarity) => ownedRarities.has(rarity)),
+  ];
+
   const filteredItems = inventoryItems.filter((item) => {
     const fullName = `${item.weapon} ${item.skin} ${item.exterior}`;
-    return fullName.toLowerCase().includes(searchText.toLowerCase());
+    const matchesSearch = fullName
+      .toLowerCase()
+      .includes(searchText.toLowerCase());
+
+    const matchesRarity =
+      selectedRarity === "All" || item.rarity === selectedRarity;
+
+    return matchesSearch && matchesRarity;
   });
 
   const sortedItems = [...filteredItems].sort((a, b) => {
@@ -27,11 +51,11 @@ function App() {
     }
 
     if (sortOption === "float-low") {
-      return a.float - b.float;
+      return (a.float ?? Infinity) - (b.float ?? Infinity);
     }
 
     if (sortOption === "float-high") {
-      return b.float - a.float;
+      return (b.float ?? -Infinity) - (a.float ?? -Infinity);
     }
 
     if (sortOption === "name-az") {
@@ -82,6 +106,18 @@ function App() {
         </select>
 
         <button>Refresh Inventory</button>
+      </section>
+
+      <section className="rarity-filter-row">
+        {rarityOptions.map((rarity) => (
+          <button
+            key={rarity}
+            className={selectedRarity === rarity ? "active" : ""}
+            onClick={() => setSelectedRarity(rarity)}
+          >
+            {rarity}
+          </button>
+        ))}
       </section>
 
       <section className="inventory-summary">
