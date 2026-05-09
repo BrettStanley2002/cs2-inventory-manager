@@ -27,9 +27,10 @@ function ItemModal({ item, onClose }) {
             {item.weapon} | {item.skin}
           </h2>
 
-          <p className="modal-subtitle">
-            {item.exterior} · {item.collection}
-          </p>
+          <div className="modal-meta">
+            <span>{item.exterior}</span>
+            <span>{item.collection}</span>
+          </div>
 
           <div className="modal-tag-row">
             <span>{item.weaponType}</span>

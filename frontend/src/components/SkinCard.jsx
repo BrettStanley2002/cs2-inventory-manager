@@ -1,4 +1,6 @@
 function SkinCard({ item, onClick }) {
+  const floatDisplay = item.float ?? "Pending";
+
   return (
     <article className="skin-card" onClick={() => onClick(item)}>
       <div className={`rarity-pill ${item.rarity.toLowerCase()}`}>
@@ -16,7 +18,7 @@ function SkinCard({ item, onClick }) {
       <div className="skin-stats">
         <div>
           <span>Float</span>
-          <strong>{item.float}</strong>
+          <strong>{floatDisplay}</strong>
         </div>
 
         <div>

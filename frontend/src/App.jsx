@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import SkinCard from "./components/SkinCard";
 import ItemModal from "./components/ItemModal";
@@ -6,13 +6,42 @@ import { sampleItems } from "./data/sampleItems";
 import { normalizeInventoryItem } from "./utils/normalizeInventoryItem";
 
 function App() {
+  const [rawItems, setRawItems] = useState(sampleItems);
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
   const [searchText, setSearchText] = useState("");
   const [sortOption, setSortOption] = useState("price-high");
   const [selectedRarity, setSelectedRarity] = useState("All");
   const [selectedExterior, setSelectedExterior] = useState("All");
   const [selectedItem, setSelectedItem] = useState(null);
 
-  const inventoryItems = sampleItems.map(normalizeInventoryItem);
+  async function fetchInventory() {
+    try {
+      setIsLoading(true);
+      setErrorMessage("");
+
+      const response = await fetch("http://localhost:3001/api/inventory");
+
+      if (!response.ok) {
+        throw new Error("Inventory request failed");
+      }
+
+      const inventory = await response.json();
+      setRawItems(inventory);
+    } catch (error) {
+      console.error(error);
+      setErrorMessage("Could not load inventory from backend.");
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    fetchInventory();
+  }, []);
+
+  const inventoryItems = rawItems.map(normalizeInventoryItem);
 
   const rarityOrder = [
     "Covert",
@@ -131,12 +160,16 @@ function App() {
           <option value="name-az">Name A-Z</option>
         </select>
 
-        <button>Refresh Inventory</button>
+        <button onClick={fetchInventory}>
+          {isLoading ? "Refreshing..." : "Refresh Inventory"}
+        </button>
 
         <button className="secondary-button" onClick={resetFilters}>
           Reset Filters
         </button>
       </section>
+
+      {errorMessage && <p className="error-message">{errorMessage}</p>}
 
       <section className="combined-filter-panel">
         <p>Rarity and Condition Filter</p>
