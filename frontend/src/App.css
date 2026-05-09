@@ -15,7 +15,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font: inherit;
 }
 
@@ -85,13 +86,25 @@ h1 {
   margin-bottom: 28px;
 }
 
-.toolbar input {
+.toolbar input,
+.toolbar select {
   width: min(420px, 100%);
   padding: 14px 18px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
   outline: none;
   background: rgba(255, 255, 255, 0.08);
+  color: white;
+}
+
+.toolbar select {
+  width: 210px;
+  cursor: pointer;
+  color: white;
+}
+
+.toolbar select option {
+  background: #111827;
   color: white;
 }
 

@@ -5,10 +5,35 @@ import { sampleItems } from "./data/sampleItems";
 
 function App() {
   const [searchText, setSearchText] = useState("");
+  const [sortOption, setSortOption] = useState("price-high");
 
   const filteredItems = sampleItems.filter((item) => {
     const fullName = `${item.weapon} ${item.skin} ${item.exterior}`;
     return fullName.toLowerCase().includes(searchText.toLowerCase());
+  });
+
+  const sortedItems = [...filteredItems].sort((a, b) => {
+    if (sortOption === "price-high") {
+      return b.price - a.price;
+    }
+
+    if (sortOption === "price-low") {
+      return a.price - b.price;
+    }
+
+    if (sortOption === "float-low") {
+      return a.float - b.float;
+    }
+
+    if (sortOption === "float-high") {
+      return b.float - a.float;
+    }
+
+    if (sortOption === "name-az") {
+      return a.skin.localeCompare(b.skin);
+    }
+
+    return 0;
   });
 
   const totalValue = sampleItems.reduce((total, item) => total + item.price, 0);
@@ -40,15 +65,26 @@ function App() {
           onChange={(event) => setSearchText(event.target.value)}
         />
 
+        <select
+          value={sortOption}
+          onChange={(event) => setSortOption(event.target.value)}
+        >
+          <option value="price-high">Highest price</option>
+          <option value="price-low">Lowest price</option>
+          <option value="float-low">Lowest float</option>
+          <option value="float-high">Highest float</option>
+          <option value="name-az">Name A-Z</option>
+        </select>
+
         <button>Refresh Inventory</button>
       </section>
 
       <section className="inventory-summary">
-        Showing {filteredItems.length} of {sampleItems.length} skins
+        Showing {sortedItems.length} of {sampleItems.length} skins
       </section>
 
       <section className="inventory-grid">
-        {filteredItems.map((item) => (
+        {sortedItems.map((item) => (
           <SkinCard item={item} key={item.id} />
         ))}
       </section>
