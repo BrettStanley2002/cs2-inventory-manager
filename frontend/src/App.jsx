@@ -44,6 +44,13 @@ function App() {
     ...exteriorOrder.filter((exterior) => ownedExteriors.has(exterior)),
   ];
 
+  function resetFilters() {
+    setSearchText("");
+    setSortOption("price-high");
+    setSelectedRarity("All");
+    setSelectedExterior("All");
+  }
+
   const filteredItems = inventoryItems.filter((item) => {
     const fullName = `${item.weapon} ${item.skin} ${item.exterior}`;
 
@@ -125,6 +132,10 @@ function App() {
         </select>
 
         <button>Refresh Inventory</button>
+
+        <button className="secondary-button" onClick={resetFilters}>
+          Reset Filters
+        </button>
       </section>
 
       <section className="combined-filter-panel">

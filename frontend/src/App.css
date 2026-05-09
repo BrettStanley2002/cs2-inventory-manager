@@ -130,12 +130,24 @@ h1 {
   font-weight: 800;
   transition:
     transform 180ms ease,
-    filter 180ms ease;
+    filter 180ms ease,
+    background 180ms ease;
 }
 
 .toolbar button:hover {
   transform: translateY(-2px);
   filter: brightness(1.1);
+}
+
+.toolbar .secondary-button {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #dce3ff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.toolbar .secondary-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  filter: none;
 }
 
 /* =========================
