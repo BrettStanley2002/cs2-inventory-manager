@@ -43,4 +43,28 @@ export const sampleItems = [
     change: 1.2,
     image: "https://placehold.co/500x300/111827/ffffff?text=USP-S+Cortex",
   },
+
+    {
+    assetid: "999999999",
+    classid: "123456",
+    instanceid: "78910",
+    market_hash_name: "Desert Eagle | Printstream (Minimal Wear)",
+    market_name: "Desert Eagle | Printstream (Minimal Wear)",
+    name: "Desert Eagle | Printstream",
+    icon_url: "class/730/4694443549/360fx360f",
+    tradable: 1,
+    marketable: 1,
+    actions: [
+      {
+        link: "steam://rungame/730/76561202255233023/+csgo_econ_action_preview%20SAMPLE",
+      },
+    ],
+    tags: [
+      { category: "Type", localized_tag_name: "Pistol" },
+      { category: "Rarity", localized_tag_name: "Covert" },
+      { category: "Collection", localized_tag_name: "The Fracture Collection" },
+    ],
+    price: 96.42,
+    change: 4.6,
+  },
 ];
